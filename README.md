@@ -285,7 +285,7 @@ El identificador lógico de un movimiento es `fingerprintKey = fecha|concepto` y
 
 ### Límite de 5000 filas en export PDF
 
-`pdfkit` construye el documento entero en memoria antes de soltarlo: no es streaming de verdad. Con un histórico grande, generar el PDF puede disparar la RAM del proceso Node hasta OOM en hostings modestos. Cortar a 5000 filas mantiene el PDF en torno a 6-8 MB y devuelve `HTTP 413` con un mensaje claro pidiéndote que afines filtros. El export XLSX no tiene este tope porque ExcelJS sí streamea a buffer de forma incremental y el formato comprimido aguanta órdenes de magnitud más.
+`pdfkit` construye el documento entero en memoria antes de soltarlo: no es streaming de verdad. Con un histórico grande, generar el PDF puede disparar la RAM del proceso Node hasta OOM en hostings modestos. Cortar a 5000 filas mantiene el PDF en torno a 6-8 MB y devuelve `HTTP 413` con un mensaje claro pidiéndote que afines filtros. El export XLSX no tiene este tope, aunque ExcelJS también monta el libro entero en memoria.
 
 ---
 
